@@ -8,6 +8,11 @@ Lesson 1: Introduction to Machine Learning
 - Unsupervised Learning: Used with unlabeled data, the desired outcome is not provided and exploratory techniques are used to find trends. 
 - Clustering, segmentation etc. 
 
+## Linear Regression Implementation with Cost Function 
+- Cost function lets us figure out the line of best fit.  
+- Find the values of the parameters a, b in hypothesis function h(x) = ax + b to make the line of best fit. We choose these parameters using our training set to try and make h(x) as close to the values of y as possible. 
+- h(x) tries to predict y, so y - h(x) can be used for some sort of error/cost function. We seek to minimize (hθ(x) - y)^2, and then sum this over the entire training set (to get average, can divide by 2m, m = number of observations). This gives us a cost function J, because of the summation it looks at ALL the data in the training set whenever we compute its value. 
+
 Method for estimating house price from size:  
 Training set -> Learning algorithm: size of house (x) -> input into hypothesis (function) -> Estimated price (y)  
 h(x) = ax + b  
@@ -16,3 +21,16 @@ We minimize a certain cost functionn which changes according the problem situati
   
 j(a, b) = n (cost function when a and b are both parameters), forms a 3D curve graph which we can describe instead as a contour plot.  
 This is made up of contour lines, which are the collection of the points a, b that satisfy j(a, b) = c for some fixed constant c. We now find the a, b that get the minimal value on this cost function to find the line of best fit. 
+
+### Gradient Descent 
+- Used to estimate the parameters that minimize the cost function J(a, b). We have a on the x axis and b on the y axis, and the cost function on the z axis. This forms a 3d-curvature style graph. 
+- We succeed when cost function is at the very bottom (min) of this graph. The way we find the min: 
+1. Select the gradient of the cost function that reduces J(a, b) the most possible, this is direction of steepest descent. 
+2. Make steps down the graph of the cost function in the direction of the steepest descent. 
+3. Step size is determined by α, the learning rate parameter. (Large is aggressive gradient descent) 
+We can end up at different minima depending on where we start! 
+
+![](http://www.holehouse.org/mlclass/01_02_Introduction_regression_analysis_and_gr_files/Image%20[17].png)
+:= is assignment operator 
+- Update θj by setting it to (θj - α) times the partial derivative of the cost function with respect to θj
+After each iteration, j, simultaneously update all the parameters for the correct implementation. 
