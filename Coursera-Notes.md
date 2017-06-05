@@ -43,3 +43,15 @@ Understanding Gradient Descent:
 - For linear regression, the cost function will have a bow-shaped curvature graph (convex function), which has just one global optima/minima. We initialize our parameters somewhere (usually 0,0), and implement gradient descent until we reach our global minimum, the parameters for this minima give the equation of the line. 
 - This is called Batch Gradient Descent- in every step of gradient descent, we use all of the training examples (because of the summation of the error expression across the data). 
 - In linear algebra, normal equations can be used to solve for minima of cost functions, but gradient descent scales better with large datasets. 
+
+Matrices and Vector Spaces 
+- A 3 x 3 matrix A (uppercase) is an element of the set R^(3 x 3). 
+- A vector (lowercase a) is an (N x 1) matrix, number of elements (n) means its a R^n vector. 
+- Multiplying matrices: if A is (m * n), B must be (n * x), dimensions will be (m * x). 
+
+- Neat Trick: Computationally efficient way to apply a function to n different values: make a matrix with a column of ones, and then a column of the values, multiply times the two parameters in their own (columnar) matrix. (basically put them in vectors, which assimilate into matrices as columns.) 
+
+- Matrix multiplication can be done by viewing the second matrix on a per vector/per column basis, and multiplying with those. So the i-th column of the matrix C is obtained by taking matrix A and multiplying matrix A with the i-th column of matrix B. From above, if we have A (m * n) and B (m * x), then we do this for i = 1, 2, ... x. 
+
+- Neat Trick: Computationally efficient way to apply multiple functions to multiple different values is by using matrix multiplication. Have a matrix with the input values (1 if scalar), and then a matrix with the parameter values (multiple columns for multiple functions). Shown below: 
+![](http://www.holehouse.org/mlclass/03_Linear_algebra_review_files/Image%20[10].png)
