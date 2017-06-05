@@ -55,3 +55,17 @@ Matrices and Vector Spaces
 
 - Neat Trick: Computationally efficient way to apply multiple functions to multiple different values is by using matrix multiplication. Have a matrix with the input values (1 if scalar), and then a matrix with the parameter values (multiple columns for multiple functions). Shown below: 
 ![](http://www.holehouse.org/mlclass/03_Linear_algebra_review_files/Image%20[10].png)
+
+Matrix Multiplication Properties 
+- Not commutative (order matters). A x B != B x A (may not even be the same dimension) (exception if B is Identity Matrix)
+- Is associative, A x (B x C) = (A x B) x C 
+
+- 1 is identity for normal numbers. For matrices, the identity matrix, I, has 1s along the diagonal. Any matrix times this matrix equals the matrix itself. A x I = I x A = A. If A is (m x n), I is (n x n) if A came first. if A came second, I is (n x n). 
+
+Matrix Operations: Inverse and Transpose
+- If A is a (m x m) matrix and if it has an inverse, then A x A^(-1) = A^(-1) x A = I. Only square matrices can have inverses. 
+- Matrices that don't have an inverse can sometimes be thought of as too close to 0 in some sense (the 0 matrix, which has no inverse). Matrices with no inverse are singular/degenerate matrices. 
+
+Transpose: 
+- Mirror the matrix along a 45 degree axis. 
+- If A is (m x n) matrix, its transpose is a (n x m) matrix, B. B(ij) = A(ji). 
