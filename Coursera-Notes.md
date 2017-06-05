@@ -22,7 +22,7 @@ We minimize a certain cost functionn which changes according the problem situati
 j(a, b) = n (cost function when a and b are both parameters), forms a 3D curve graph which we can describe instead as a contour plot.  
 This is made up of contour lines, which are the collection of the points a, b that satisfy j(a, b) = c for some fixed constant c. We now find the a, b that get the minimal value on this cost function to find the line of best fit. 
 
-### Gradient Descent 
+### Parameter Learning: Gradient Descent 
 - Used to estimate the parameters that minimize the cost function J(a, b). We have a on the x axis and b on the y axis, and the cost function on the z axis. This forms a 3d-curvature style graph. 
 - We succeed when cost function is at the very bottom (min) of this graph. The way we find the min: 
 1. Select the gradient of the cost function that reduces J(a, b) the most possible, this is direction of steepest descent. 
@@ -30,7 +30,16 @@ This is made up of contour lines, which are the collection of the points a, b th
 3. Step size is determined by α, the learning rate parameter. (Large is aggressive gradient descent) 
 We can end up at different minima depending on where we start! 
 
-![](http://www.holehouse.org/mlclass/01_02_Introduction_regression_analysis_and_gr_files/Image%20[17].png)
-:= is assignment operator 
+![](http://www.holehouse.org/mlclass/01_02_Introduction_regression_analysis_and_gr_files/Image%20[17].png)  
+:= is assignment operator   
 - Update θj by setting it to (θj - α) times the partial derivative of the cost function with respect to θj
 After each iteration, j, simultaneously update all the parameters for the correct implementation. 
+- If already at minimum, derivative term is 0 and we no longer have to update the parameter.  
+
+Understanding Gradient Descent: 
+- If the derivative is positive, we are decreasing the value of the parameter, if negative, opposite, and this eventually heads toward the minimum of the function (imagine bottom of parabola graph, in which the parameter is on the x-axis). 
+- Learning rate: too small causes slow gradient descent, too large can overstep the minimum and oscillate above and below the minimum. 
+- Derivative gets smaller as we approach the minimum, so step size decreases as we approach the minimum, this lets us keep alpha, the learning rate parameter, constant, and still converge to a local minimum. 
+- For linear regression, the cost function will have a bow-shaped curvature graph (convex function), which has just one global optima/minima. We initialize our parameters somewhere (usually 0,0), and implement gradient descent until we reach our global minimum, the parameters for this minima give the equation of the line. 
+- This is called Batch Gradient Descent- in every step of gradient descent, we use all of the training examples (because of the summation of the error expression across the data). 
+- In linear algebra, normal equations can be used to solve for minima of cost functions, but gradient descent scales better with large datasets. 
