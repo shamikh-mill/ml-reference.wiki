@@ -82,4 +82,4 @@ x = [x0....xn].
 Parameter vector: 
 θ = [ θ0.... θn]. 
 h(x) =  θTx ( θ transpose times x). 
-![](http://i68.tinypic.com/24180w3.jpg)
+![](http://i.imgur.com/0VQJ7Iu.png)
