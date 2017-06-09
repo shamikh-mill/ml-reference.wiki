@@ -69,3 +69,17 @@ Matrix Operations: Inverse and Transpose
 Transpose: 
 - Mirror the matrix along a 45 degree axis. 
 - If A is (m x n) matrix, its transpose is a (n x m) matrix, B. B(ij) = A(ji). 
+
+
+## Linear Regression with Multiple Features 
+<x1,..., xn> is n features, <y> is output. 
+So x2 represents a column, the notation for one measure: x1-2 can represent the row-column. In the course videos, the row number is indicated in parentheses, column in subscript. 
+
+New hypothesis form: 
+h(x) =  θ0 +  θ1x1 +  ...  θnxn 
+x0 = 1, an additional zero feature, resulting in (n + 1) dimensional feature vector: 
+x = [x0....xn]. 
+Parameter vector: 
+θ = [ θ0.... θn]. 
+h(x) =  θTx ( θ transpose times x). 
+![](http://i68.tinypic.com/24180w3.jpg)
