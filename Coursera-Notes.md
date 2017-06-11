@@ -75,11 +75,36 @@ Transpose:
 <x1,..., xn> is n features, <y> is output. 
 So x2 represents a column, the notation for one measure: x1-2 can represent the row-column. In the course videos, the row number is indicated in parentheses, column in subscript. 
 
-New hypothesis form: 
+New hypothesis form for multivariate linear regression (have multiple variables which try to predict Y): 
 h(x) =  θ0 +  θ1x1 +  ...  θnxn 
 x0 = 1, an additional zero feature, resulting in (n + 1) dimensional feature vector: 
-x = [x0....xn]. 
+x = [x0....xn]. x0 = 1 for convenience of notation, allows us to do matrix operations with theta and x, making the θ and xi vectors match element wise 
 Parameter vector: 
 θ = [ θ0.... θn]. 
 h(x) =  θTx ( θ transpose times x). 
 ![](http://i.imgur.com/0VQJ7Iu.png)
+
+Gradient Descent for Multiple Features 
+Purpose: Tuning the parameters of the hypothesis for the least error. 
+Hypothesis: h(x) =  θ0x0 +  θ1x1 +  ...  θnxn = θTx
+Parameters: θ0, θ1,...θn, think of an (n + 1) dimensional vector
+Cost function is a function of the vector:  
+![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image.png)
+Gradient descent:  
+![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image%20[1].png)
+
+- θj = θj - learning rate (α) times the partial derivative of J(θ) with respect to θJ(...)
+- We do this through a simultaneous update of every θj value
+Earlier, when n = 1 and we just wanted to figure out two parameters: 
+![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image%20[2].png)
+- What separates this from multivariate? The end has a previously undefined x0(i) as 1, so wasn't shown. So gradient descent for multivariable regression works very similarly.  
+ ![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image%20[3].png)
+
+
+
+
+
+
+
+
+
