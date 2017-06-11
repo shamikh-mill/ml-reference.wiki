@@ -131,6 +131,11 @@ Debugging Gradient Descent
 - making sure it works correctly. 
 - Choosing the optimal learning rate 
 
+Job of gradient descent is to find the value of theta that hopefully minimizes the cost function. We can check this by graphing the value of the cost function after each iteration of gradient descent, and if working properly, J(0) should be decreasing as the number of iterations increases. Eventually, a flattened curve is reached, indicating reaching convergence. Number of iterations  needed varies. 
+If the graph is increasing, change the learning rate! Might be two big and overshooting. For sufficiently small alpha (learning rate), J(0) should decrease on every iteration. But if the learning rate is too small, it can take too many iterations to converge to a minimum, and our algorithm will be very slow. Try running gradient descent over a range of values, [.001, .01, .1, 1], scale these to tune them. 
+To summarize:  
+If α is too small: slow convergence.  
+If α is too large: ￼may not decrease on every iteration and thus may not converge.  
 
 
 
