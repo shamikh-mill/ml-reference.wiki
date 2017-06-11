@@ -160,7 +160,22 @@ Might decide that an important feature is the land area
 - Area is a better indicator
 - Often, by defining new features you may get a better 
 
-
+- Polynomial regression: We can change the behavior or curve of our hypothesis function by making it a quadratic, cubic or square root function (or any other form).
+- May fit the data better
+- θ0 + θ1x + θ2x2 e.g. here we have a quadratic function
+- For housing data could use a quadratic function, but this may not fit the data so well - inflection point means housing prices decrease when size gets really big. We can try using a cubic function instead. 
+How do we fit the model to this data.  
+To map our old linear hypothesis and cost functions to these polynomial descriptions the easy thing to do is set
+x1 = x  
+x2 = x^2   
+x3 = x^3  
+Feature scaling is important here because of the large ranges. 
+- Important to know which features to use. 
+ 
+Normal Equation
+- For some linear regression problems the normal equation provides a better solution
+- So far we've been using gradient descent, iterative algorithm which takes steps to converse
+This approach, Normal equation solves for the optimal value of θ analytically. 
 
 
 
