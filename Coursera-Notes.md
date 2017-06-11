@@ -137,8 +137,28 @@ To summarize:
 If α is too small: slow convergence.  
 If α is too large: ￼may not decrease on every iteration and thus may not converge.  
 
+Debugging: A very useful thing to do when your learning process doesn’t seem to be working is to plot the cost
+function over the number of iterations. The cost should be going down after every iteration. This curve will also
+tell you the number of iterations after which the curve flattens out and you get diminishing returns (note that this
+number depends on the application and can vary a great deal). Instead of looking at the graph, one can also come
+up with automated convergence tests, e.g. stop when J(θ) decreases by less than a small value, say 10−3
+in one iteration. Professor Ng points out that he finds it hard to pick that small value and that looking at the plot is often better.  
+More importantly, this curve can highlight problems in your learning method. If J(θ) is increasing, then α is too
+big, and the descent is overshooting the minimum. If J is oscillating, it likely means the same. Although it isn’t
+proven in the lecture, it is the case that if α is small enough, J(θ) should decrease on every iteration (assuming
+differentiable cost function!), but having too small of an α will cause the descent to take too long to converge. In
+some cases, an α that is too big will cause slow convergence as well, but that’s uncommon.
 
-
+Features   
+Choice of features and how you can get different learning algorithms by choosing appropriate features
+- Polynomial regression for non-linear function
+- Example: House price prediction
+- Two features: Frontage - width of the plot of land along road (x1), Depth - depth away from road (x2)
+- You don't have to use just two features, can create new features
+Might decide that an important feature is the land area  
+- So, create a new feature = frontage * depth (x3); h(x) = θ0 + θ1x3
+- Area is a better indicator
+- Often, by defining new features you may get a better 
 
 
 
