@@ -100,6 +100,38 @@ Earlier, when n = 1 and we just wanted to figure out two parameters:
 - What separates this from multivariate? The end has a previously undefined x0(i) as 1, so wasn't shown. So gradient descent for multivariable regression works very similarly.  
  ![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image%20[3].png)
 
+What's going on here?  
+We're doing this for each j (0 until n) as a simultaneous update (like when n = 1)
+So, we re-set θj to θj minus the learning rate (α) times the partial derivative of of the θ vector with respect to θj 
+In non-calculus words, this means that we do
+- Learning rate times 1/m (makes the maths easier)
+- Times the sum of
+- The hypothesis taking in the variable vector, minus the actual value of Y, times the j-th value in that variable vector for EACH example.  
+It's important to remember that  ![](http://www.holehouse.org/mlclass/04_Linear_Regression_with_multiple_variables_files/Image%20[4].png)
+
+
+The following techniques allow Gradient Descent to allow much more efficiently:   
+We can speed up gradient descent by having each of our input values in roughly the same range. This is because θ will descend quickly on small ranges and slowly on large ranges, and so will oscillate inefficiently down to the optimum when the variables are very uneven.
+Feature Scaling  
+- Purpose: get every feature into (just approximately) -1 =< xi =< 1 range. Feature x0 is already at 1, in this range. 
+- We do this by dividing each value by the max value to have it out of [-1, 1], as written by Ilyas:   
+In practice, we want to do a couple of things to our data to make sure gradient descent works as well as it should.
+The first thing is called feature scaling. The idea here is to make sure that the various features in the feature vector
+are on the same scale, so that one of the features doesn’t dominate the gradient descent. For example, if x1 is your
+house’s size, which goes on a scale of 0-2000 square feet, and x2 is your house’s number of bedrooms, which goes on
+a scale of 1-5 bedrooms, then the contours will be stretched out in one direction and the descent will take a while
+to converge (it will oscillate in one direction, similarly to when α is big).  
+The solution to this problem is to divide each feature by its range (or st dev) and subtract a value such that each feature
+is approximately in [−1, 1]. It’s okay if this isn’t the exact interval, as long as it’s on the same scale.
+Mean Normalization:  
+- Replace xi with xi - u (mean), to make features have approximately 0 mean. This does not apply to x0 = 1. Ex: 
+If 1000 is the mean and 2000 is the range (max - min), then features in x1 become: x1 = (size−1000)/2000.
+
+Debugging Gradient Descent   
+- making sure it works correctly. 
+- Choosing the optimal learning rate 
+
+
 
 
 
